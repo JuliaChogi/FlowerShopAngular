@@ -1,0 +1,28 @@
+@import '../../../assets/styles/variables';
+@import '../../../assets/styles/mixins';
+.not-found {
+  margin-top: 100px;
+  margin-bottom: 0;
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .not-found-title {
+      @include head-lora-36;
+      margin-bottom: 40px;
+    }
+    .not-found-text {
+      width: 586px;
+      font-size: 20px;
+      line-height: 130%;
+      color: $green-text-color;
+      text-align: center;
+
+      a {
+        cursor: pointer;
+        text-decoration: none;
+        color: #2A592E;
+      }
+    }
+  }
+}

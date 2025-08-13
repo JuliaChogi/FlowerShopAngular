@@ -1,0 +1,34 @@
+<div class="catalog-filter" [class.open]="open">
+  <div class="catalog-filter-head" (click)="toggle()">
+        <span>
+          {{title}}
+        </span>
+    <svg *ngIf="open" width="16" height="8" viewBox="0 0 16 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M7.99974 -3.14713e-05C8.58307 -3.14713e-05 9.16641 0.224967 9.60807 0.666634L15.0414 6.09997C15.2831 6.34163 15.2831 6.74163 15.0414 6.9833C14.7997 7.22497 14.3997 7.22497 14.1581 6.9833L8.72474 1.54997C8.32474 1.14997 7.67474 1.14997 7.27474 1.54997L1.84141 6.9833C1.59974 7.22497 1.19974 7.22497 0.958073 6.9833C0.716407 6.74163 0.716407 6.34163 0.958073 6.09997L6.39141 0.666634C6.83307 0.224967 7.41641 -3.14713e-05 7.99974 -3.14713e-05Z"
+        fill="#2C2C2C"/>
+    </svg>
+    <svg *ngIf="!open" width="16" height="8" viewBox="0 0 16 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M8.00026 8.00003C7.41693 8.00003 6.83359 7.77503 6.39193 7.33337L0.958594 1.90003C0.716927 1.65837 0.716927 1.25837 0.958594 1.0167C1.20026 0.775033 1.60026 0.775033 1.84193 1.0167L7.27526 6.45003C7.67526 6.85003 8.32526 6.85003 8.72526 6.45003L14.1586 1.0167C14.4003 0.775033 14.8003 0.775033 15.0419 1.0167C15.2836 1.25837 15.2836 1.65837 15.0419 1.90003L9.60859 7.33337C9.16693 7.77503 8.58359 8.00003 8.00026 8.00003Z"
+        fill="#2C2C2C"/>
+    </svg>
+  </div>
+  <div class="catalog-filter-body">
+    <label class="catalog-filter-checkbox" *ngFor="let type of categoryWithTypes?.types">
+      <input type="checkbox" #input
+             [checked]="activeParams.types.includes(type.url)"
+             (change)="updateFilterParam(type.url, input.checked)">
+      <span>{{type.name}}</span>
+    </label>
+
+    <div class="catalog-filter-from-to" *ngIf="type">
+      <span>от</span>
+      <input type="number" min="0" step="1" [ngModel]="from" (ngModelChange)="updateFilterParamFromTo(type + 'From', $event)" class="small-input">
+      <span>до</span>
+      <input type="number" min="0" step="1" [ngModel]="to" (ngModelChange)="updateFilterParamFromTo(type + 'To', $event)" class="small-input">
+      <span>см</span>
+    </div>
+  </div>
+</div>
+
